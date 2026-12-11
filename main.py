@@ -44,9 +44,7 @@ class ElapsedCounter:
         return self.saved + int((monotonic() - self.began) * 1000)
 
 
-# ===== ของชั่วคราว: weather =====
-class WeatherBar(QWidget):
-    pass
+from weather import WeatherBar
 
 
 # ===== โปรแกรมหลัก =====
