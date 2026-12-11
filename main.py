@@ -7,10 +7,7 @@ from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QLabel, QPushButton,
                              QVBoxLayout, QWidget)
 
 
-# ===== ของชั่วคราว: laps =====
-class LapPanel(QWidget):
-    def add_lap(self, ms): pass
-    def clear(self): pass
+from laps import LapPanel
 
 
 # ===== ของชั่วคราว: shortcuts =====
