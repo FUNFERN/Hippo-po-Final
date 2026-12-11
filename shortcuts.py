@@ -1,5 +1,3 @@
-# shortcuts.py  -- ผู้รับผิดชอบ: คนที่ 2
-# คีย์ลัดด้วย QShortcut
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QKeySequence
 from PyQt5.QtWidgets import QShortcut
