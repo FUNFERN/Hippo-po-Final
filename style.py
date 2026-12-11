@@ -8,7 +8,8 @@ QWidget {
 QLabel#timeLabel {
     background-color: #bfe7ff;
     border-radius: 22px;
-    font-size: 72px;
+    font-family: "DS-Digital";
+    font-size: 84px;
     font-weight: bold;
     padding: 26px 12px;
     color: #0b1f33;

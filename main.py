@@ -2,9 +2,8 @@ import sys
 from time import monotonic
 
 from PyQt5.QtCore import Qt, QTimer, QTime
-from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QLabel, QPushButton,
-                             QVBoxLayout, QWidget)
-
+from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QLabel, QPushButton,QVBoxLayout, QWidget)
+from PyQt5.QtGui import QFont, QFontDatabase
 
 from goal import GoalBar
 
@@ -71,6 +70,8 @@ class Stopwatch(QWidget):
         self.time_label = QLabel(format_time(self.time))
         self.time_label.setObjectName("timeLabel")
         self.time_label.setAlignment(Qt.AlignCenter)
+        
+        QFontDatabase.addApplicationFont("DS-DIGIB.TTF")
 
         self.best_label = QLabel()
         self.best_label.setObjectName("bestLabel")
