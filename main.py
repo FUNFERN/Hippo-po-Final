@@ -16,8 +16,7 @@ from shortcuts import setup_shortcuts
 from storage import load_best, save_best
 
 
-# ===== ของชั่วคราว: style =====
-STYLE = ""
+from style import STYLE
 
 
 from timer_core import ElapsedCounter, format_time
