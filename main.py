@@ -17,9 +17,7 @@ class LapPanel(QWidget):
 def setup_shortcuts(window): pass
 
 
-# ===== ของชั่วคราว: storage =====
-def load_best(): return 0
-def save_best(ms): pass
+from storage import load_best, save_best
 
 
 # ===== ของชั่วคราว: style =====
