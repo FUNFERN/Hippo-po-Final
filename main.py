@@ -24,9 +24,7 @@ from storage import load_best, save_best
 STYLE = ""
 
 
-# ===== ของชั่วคราว: timer_core =====
-def format_time(time):
-    return time.toString("hh:mm:ss.zzz")[:-1]
+from timer_core import ElapsedCounter, format_time
 
 
 class ElapsedCounter:
