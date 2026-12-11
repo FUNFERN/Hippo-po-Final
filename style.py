@@ -51,6 +51,48 @@ QListWidget {
     font-family: Consolas, "Courier New";
     font-size: 15px;
 }
+QCheckBox { font-size: 15px; font-weight: bold; color: #1d6fa5; spacing: 8px; }
+QCheckBox::indicator {
+    width: 18px; height: 18px;
+    border: 2px solid #9db8cf; border-radius: 5px; background-color: white;
+}
+QCheckBox::indicator:checked { background-color: #1d6fa5; border-color: #1d6fa5; }
+QCheckBox:disabled { color: #9aa9b8; }
+
+QSpinBox {
+    background-color: white;
+    border: 1px solid #d7e3ee;
+    border-radius: 8px;
+    padding: 5px 8px;
+    min-width: 70px;
+    font-size: 15px;
+}
+QSpinBox:disabled { background-color: #eef3f8; color: #9aa9b8; }
+QPushButton#stepButton {
+    background-color: #e6f3fc;
+    color: #1d6fa5;
+    font-size: 18px;
+    padding: 0;
+    border-radius: 8px;
+    min-width: 30px; max-width: 30px;
+    min-height: 30px; max-height: 30px;
+}
+QPushButton#stepButton:hover { background-color: #cfe8f9; }
+QPushButton#stepButton:disabled { background-color: #eef3f8; color: #b6c2cf; }
+
+QLabel#goalLabel {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1d6fa5;
+    background-color: #e6f3fc;
+    border-radius: 12px;
+    padding: 6px 18px;
+}
+QLabel#goalLabel[state="done"] {
+    color: #c9423b;
+    background-color: #fde8e7;
+    font-size: 22px;
+}
 QComboBox {
     background-color: white;
     border: 1px solid #d7e3ee;

@@ -1,10 +1,12 @@
-# main.py  -- ผู้รับผิดชอบ: คนที่ 1
 import sys
 from time import monotonic
 
 from PyQt5.QtCore import Qt, QTimer, QTime
 from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QLabel, QPushButton,
                              QVBoxLayout, QWidget)
+
+
+from goal import GoalBar
 
 
 from laps import LapPanel
@@ -88,6 +90,9 @@ class Stopwatch(QWidget):
         hint = QLabel("Space: Start/Stop    L: Lap    R: Reset")
         hint.setObjectName("hintLabel")
         hint.setAlignment(Qt.AlignCenter)
+        
+        self.goal_bar = GoalBar()
+        self.goal_bar.reached.connect(self.on_goal_reached)
 
         self.lap_panel = LapPanel()
 
@@ -96,6 +101,7 @@ class Stopwatch(QWidget):
         layout.setSpacing(12)
         layout.addWidget(self.time_label)
         layout.addWidget(self.best_label)
+        layout.addWidget(self.goal_bar)
         layout.addLayout(buttons)
         layout.addWidget(hint)
         layout.addWidget(self.lap_panel, stretch=1)
@@ -140,12 +146,19 @@ class Stopwatch(QWidget):
         self.timer.stop()
         self.counter.reset()
         self.lap_panel.clear()
+        self.goal_bar.reset()
         self.update_display()
         self.update_buttons()
 
     def update_display(self):
-        self.time = QTime(0, 0, 0).addMSecs(self.counter.total_ms())
+        total = self.counter.total_ms()
+        self.time = QTime(0, 0, 0).addMSecs(total)
         self.time_label.setText(format_time(self.time))
+        self.goal_bar.update_time(total)
+        
+    def on_goal_reached(self):
+        self.stop()  # ครบเป้าหมาย: หยุดนาฬิกาและส่งเสียงเตือน
+        QApplication.beep()
 
     def check_best(self):
         total = self.counter.total_ms()
@@ -163,6 +176,7 @@ class Stopwatch(QWidget):
         self.start_button.setEnabled(not running)
         self.stop_button.setEnabled(running)
         self.lap_button.setEnabled(running)
+        self.goal_bar.set_running(running)
 
     def closeEvent(self, event):
         self.check_best()
