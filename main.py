@@ -10,8 +10,7 @@ from PyQt5.QtWidgets import (QApplication, QHBoxLayout, QLabel, QPushButton,
 from laps import LapPanel
 
 
-# ===== ของชั่วคราว: shortcuts =====
-def setup_shortcuts(window): pass
+from shortcuts import setup_shortcuts
 
 
 from storage import load_best, save_best
